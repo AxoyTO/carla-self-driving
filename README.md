@@ -10,51 +10,20 @@ A production-ready deep reinforcement learning platform for autonomous driving r
 
 ## 📋 Table of Contents
 
-- [✨ Features](#-features)
-- [📋 Prerequisites](#-prerequisites)
-- [🚀 Installation](#-installation)
-- [🏃 Quick Start](#-quick-start)
-- [🔧 Usage](#-usage)
-- [⚙️ Configuration](#️-configuration)
-- [🎯 Training Features](#-training-features)
-- [🐳 Deployment](#-deployment)
-- [📊 Monitoring & Debugging](#-monitoring--debugging)
-- [⚡ Performance Optimization](#-performance-optimization)
-- [🔧 Troubleshooting](#-troubleshooting)
-- [📚 API Reference](#-api-reference)
-- [🤝 Contributing](#-contributing)
-- [❓ FAQ](#-faq)
-- [📄 License](#-license)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+- [Configuration](#️configuration)
+- [Training Features](#training-features)
+- [Deployment](#deployment)
+- [Monitoring & Debugging](#monitoring--debugging)
+- [Performance Optimization](#performance-optimization)
+- [Troubleshooting](#troubleshooting)
+- [API Reference](#api-reference)
+- [Contributing](#contributing)
 
-## ✨ Features
-
-### 🧠 Advanced Deep Reinforcement Learning
-- **Dueling DQN**: Separate value and advantage streams for superior value estimation
-- **Double DQN**: Eliminates overestimation bias through decoupled action selection
-- **Prioritized Experience Replay**: Importance sampling for accelerated learning
-- **Noisy Networks**: Parameter-based exploration replacing epsilon-greedy strategies
-- **N-step Learning**: Multi-step bootstrap targets for faster reward propagation
-- **Mixed Precision Training**: FP16 optimization for enhanced memory efficiency
-
-### 🎓 Curriculum Learning System
-- **10-Phase Progressive Training**: From basic forward driving to complex urban navigation
-- **Automated Phase Progression**: Intelligent evaluation-based curriculum advancement
-- **Phase-Specific Configurations**: Tailored rewards, traffic, and evaluation criteria
-- **Adaptive Difficulty Scaling**: Dynamic adjustment based on performance metrics
-
-### 🚗 Autonomous Driving Capabilities
-- **Multi-Sensor Integration**: Camera, LiDAR, Radar with intelligent sensor management
-- **Traffic Simulation**: Dynamic traffic scenarios with pedestrians and vehicles
-- **Traffic Light Compliance**: Advanced intersection navigation and rule following
-- **Urban Driving**: Complex city scenarios with lane changes and parking maneuvers
-
-### 🔧 Production-Ready Infrastructure
-- **Docker Containerization**: Isolated, reproducible development environments
-- **Kubernetes Support**: Scalable production deployment orchestration
-- **Comprehensive Monitoring**: Real-time TensorBoard integration with detailed metrics
-- **Automated CARLA Management**: Intelligent server lifecycle and health monitoring
-
-## 📋 Prerequisites
+## Prerequisites
 
 ### Software Dependencies
 
@@ -71,7 +40,7 @@ A production-ready deep reinforcement learning platform for autonomous driving r
 - [CARLA Simulator 0.9.15](https://carla.org/download/)
 - [Conda](https://docs.conda.io/en/latest/miniconda.html) or Python virtual environment
 
-## 🚀 Installation
+## Installation
 
 ### Option 1: Docker Installation (Recommended)
 
@@ -116,9 +85,9 @@ tar -xzf CARLA_0.9.15.tar.gz
 pip install /path/to/CARLA_0.9.15/PythonAPI/carla/dist/carla-*.whl
 ```
 
-## 🏃 Quick Start
+## Quick Start
 
-### Docker Deployment (5-Minute Setup)
+### Docker  (5-Minute Setup)
 
 ```bash
 # 1. Start all services
@@ -143,7 +112,7 @@ pip install /path/to/CARLA_0.9.15/PythonAPI/carla/dist/carla-*.whl
 ./scripts/run_local.sh carla start
 ```
 
-## 🔧 Usage
+## Usage
 
 ### Basic Training Commands
 
@@ -187,7 +156,7 @@ python app/main.py --town Town05 --num-eval-episodes 10
 | `--time-scale` | float | 1.0 | CARLA simulation speed multiplier |
 | `--batch-size` | int | 32 | Training batch size |
 
-## ⚙️ Configuration
+## Configuration
 
 ### Main Configuration File
 
@@ -250,7 +219,7 @@ traffic:
   dynamic_spawning: true
 ```
 
-## 🎯 Training Features
+## Training Features
 
 ### Deep Q-Network Enhancements
 
@@ -303,7 +272,7 @@ agent:
 - **Lane Discipline**: Penalties for improper lane changes
 - **Rule Following**: Comprehensive traffic rule compliance
 
-## 🐳 Deployment
+## Deployment
 
 ### Docker Services Architecture
 
@@ -356,7 +325,7 @@ kubectl logs -f deployment/carla-rl-training
 | `START_CARLA_SERVER` | false | Auto-start CARLA in container |
 | `PYTHONPATH` | /app | Python module search path |
 
-## 📊 Monitoring & Debugging
+## Monitoring & Debugging
 
 ### TensorBoard Analytics
 
@@ -409,7 +378,7 @@ python app/main.py --load-model-from ./models/model_checkpoints/episode_500
 ls -la ./models/model_checkpoints/
 ```
 
-## ⚡ Performance Optimization
+## Performance Optimization
 
 ### GPU Acceleration Setup
 
@@ -460,7 +429,7 @@ python app/main.py --device cuda:0 --parallel-envs 4
 kubectl scale deployment carla-rl-training --replicas=5
 ```
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Common Issues and Solutions
 
@@ -554,7 +523,7 @@ python app/main.py --log-level DEBUG --enable-pygame-display
 python app/main.py --enable-profiler
 ```
 
-## 📚 API Reference
+## API Reference
 
 ### Core Classes
 
@@ -610,7 +579,7 @@ if __name__ == '__main__':
     main()
 ```
 
-## ❓ FAQ
+## FAQ
 
 ### General Questions
 
@@ -645,7 +614,7 @@ A: Ensure TensorBoard is pointing to correct log directory: `./data/tensorboard_
 **Q: Models not saving**
 A: Check disk space and permissions on `./models/model_checkpoints/` directory.
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please follow these guidelines:
 
@@ -689,7 +658,7 @@ Please include the following when reporting issues:
 - Error logs and stack traces
 - Expected vs actual behavior
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
@@ -714,11 +683,11 @@ If you use this platform in your research, please cite:
 
 ---
 
-**🔗 Useful Links**
+**Useful Links**
 - [CARLA Documentation](https://carla.readthedocs.io/)
 - [PyTorch Tutorials](https://pytorch.org/tutorials/)
 - [Docker Documentation](https://docs.docker.com/)
 - [Kubernetes Guide](https://kubernetes.io/docs/)
 
 **📧 Support**
-- Create an [Issue](https://github.com/axoyto/carla-rl-training/issues)
+- Create an [Issue](https://github.com/axoyto/carla-self-driving/issues)
